@@ -4,10 +4,10 @@ import { contactLinks } from '~/config/contactLinks'
 const isOpen = ref(false)
 
 const chatOptions = [
-  { label: 'WhatsApp', href: contactLinks.whatsappHref, icon: '💬' },
-  { label: 'Viber', href: contactLinks.viberHref, icon: '☎️' },
-  { label: 'Call Us', href: contactLinks.phoneHref, icon: '📞' },
-  { label: 'Email', href: contactLinks.emailHref, icon: '✉️' }
+  { label: 'WhatsApp', href: contactLinks.whatsappHref, icon: '💬', newTab: true },
+  { label: 'Viber', href: contactLinks.viberHref, icon: '☎️', newTab: true },
+  { label: 'Call Us', href: contactLinks.phoneHref, icon: '📞', newTab: false },
+  { label: 'Email', href: contactLinks.emailHref, icon: '✉️', newTab: false }
 ]
 
 function close() {
@@ -30,6 +30,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
         v-for="option in chatOptions"
         :key="option.label"
         :href="option.href"
+        :target="option.newTab ? '_blank' : undefined"
+        :rel="option.newTab ? 'noopener noreferrer' : undefined"
         class="border-line bg-bg text-ink flex items-center gap-2 border px-3 py-2.5 text-sm no-underline"
       >
         {{ option.icon }} {{ option.label }}

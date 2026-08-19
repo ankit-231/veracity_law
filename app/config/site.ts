@@ -65,8 +65,8 @@ export const siteConfig: SiteConfig = {
     phone: "+9779863035671",
     phoneHref: "tel:+9779863035671",
     email: "sabinakhanal72@gmail.com",
-    whatsappNumber: "+9779863035671",
-    viberNumber: "+9779863035671",
+    whatsappNumber: "9779863035671",
+    viberNumber: "9779863035671",
     address: {
         line1: "Kupondole, Kathmandu, Nepal",
         line2: "Lalitpur, Kathmandu Valley",

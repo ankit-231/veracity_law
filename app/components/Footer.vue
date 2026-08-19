@@ -2,13 +2,13 @@
 import { siteConfig } from '~/config/site'
 import { contactLinks } from '~/config/contactLinks'
 
-const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.geo.latitude},${siteConfig.geo.longitude}&output=embed`
+const mapEmbedSrc = `${contactLinks.mapsHref}&output=embed`
 
 const connectLinks = [
-  { label: 'Call', href: contactLinks.phoneHref, icon: '📞' },
-  { label: 'WhatsApp', href: contactLinks.whatsappHref, icon: '💬' },
-  { label: 'Viber', href: contactLinks.viberHref, icon: '☎️' },
-  { label: 'Email', href: contactLinks.emailHref, icon: '✉️' }
+  { label: 'Call', href: contactLinks.phoneHref, icon: '📞', newTab: false },
+  { label: 'WhatsApp', href: contactLinks.whatsappHref, icon: '💬', newTab: true },
+  { label: 'Viber', href: contactLinks.viberHref, icon: '☎️', newTab: true },
+  { label: 'Email', href: contactLinks.emailHref, icon: '✉️', newTab: true }
 ]
 </script>
 
@@ -57,6 +57,8 @@ const connectLinks = [
             v-for="link in connectLinks"
             :key="link.label"
             :href="link.href"
+            :target="link.newTab ? '_blank' : undefined"
+            :rel="link.newTab ? 'noopener noreferrer' : undefined"
             :aria-label="link.label"
             class="flex h-9 w-9 items-center justify-center bg-[#333] text-[15px] no-underline"
           >
@@ -68,12 +70,20 @@ const connectLinks = [
 
     <div class="pt-8">
       <iframe
-        class="mb-6 h-[180px] w-full border-0"
+        class="h-[180px] w-full border-0"
         :src="mapEmbedSrc"
         title="Office location map"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
       />
+      <a
+        :href="contactLinks.mapsHref"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mb-6 mt-2 inline-block text-[13px] text-[#b3afa7] underline hover:text-white"
+      >
+        View on Google Maps
+      </a>
       <p class="m-0 text-center text-[13px] text-[#8a867f]">© {{ new Date().getFullYear() }} {{ siteConfig.firmName }}. All rights reserved.</p>
     </div>
   </footer>
