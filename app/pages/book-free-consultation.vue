@@ -11,12 +11,12 @@ useSeoMeta({
   <div>
     <Navbar />
     <main>
-      <section class="booking">
-        <div class="booking__intro">
-          <h1 class="booking__heading">Book a Free Consultation</h1>
-          <p class="booking__body">Your first consultation with {{ siteConfig.firmName }} is free.</p>
+      <section class="bg-bg px-5 py-12 md:px-16 md:py-24">
+        <div class="mx-auto mb-11 max-w-[640px] text-center">
+          <h1 class="font-heading text-charcoal mb-3 text-[34px]">Book a Free Consultation</h1>
+          <p class="text-ink-muted m-0 text-base">Your first consultation with {{ siteConfig.firmName }} is free.</p>
         </div>
-        <div class="booking__form">
+        <div class="mx-auto max-w-[640px]">
           <ConsultationForm />
         </div>
       </section>
@@ -25,39 +25,3 @@ useSeoMeta({
     <FloatingChat />
   </div>
 </template>
-
-<style scoped>
-.booking {
-  padding: 100px 64px;
-  background: var(--bg);
-}
-
-.booking__intro {
-  max-width: 640px;
-  margin: 0 auto 44px;
-  text-align: center;
-}
-
-.booking__heading {
-  color: var(--charcoal);
-  font-size: 34px;
-  margin: 0 0 12px;
-}
-
-.booking__body {
-  color: var(--ink-muted);
-  font-size: 16px;
-  margin: 0;
-}
-
-.booking__form {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-@media (max-width: 900px) {
-  .booking {
-    padding: 48px 20px;
-  }
-}
-</style>

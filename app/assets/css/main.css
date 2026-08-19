@@ -1,66 +1,33 @@
-:root {
-  --charcoal: #232323;
-  --charcoal2: #151515;
-  --brass: #9c6b2e;
-  --brass-hover: #7e5824;
-  --brasslt: #e4c89a;
-  --bg: #f5f1ea;
-  --surface: #ffffff;
-  --ink: #24211d;
-  --ink-muted: #4a463f;
-  --line: #ddd5c6;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-html {
-  scroll-behavior: smooth;
+  body {
+    @apply font-body text-ink bg-bg m-0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+
+  a {
+    @apply text-brass hover:text-brass-hover;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-body {
-  margin: 0;
-  font-family: 'Work Sans', sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-}
-
-h1,
-h2,
-h3 {
-  font-family: 'Zilla Slab', serif;
-}
-
-a {
-  color: var(--brass);
-}
-a:hover {
-  color: var(--brass-hover);
-}
-
-@keyframes pulse-brass {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(156, 107, 46, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(156, 107, 46, 0);
-  }
-}
-
-.pulse-cta {
-  animation: pulse-brass 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pulse-cta {
+  .animate-pulse-brass {
     animation: none;
   }
 }

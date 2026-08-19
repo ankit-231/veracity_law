@@ -40,44 +40,79 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="hero" aria-roledescription="carousel" aria-label="Featured practice areas">
-    <button type="button" class="hero__arrow hero__arrow--prev" aria-label="Previous slide" @click="prev">‹</button>
-    <button type="button" class="hero__arrow hero__arrow--next" aria-label="Next slide" @click="next">›</button>
+  <section
+    class="bg-charcoal relative min-h-[560px] overflow-hidden [aspect-ratio:16/7]"
+    aria-roledescription="carousel"
+    aria-label="Featured practice areas"
+  >
+    <button
+      type="button"
+      class="absolute top-1/2 left-4 z-10 h-10 w-10 -translate-y-1/2 cursor-pointer border-none bg-black/30 text-2xl text-white"
+      aria-label="Previous slide"
+      @click="prev"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="absolute top-1/2 right-4 z-10 h-10 w-10 -translate-y-1/2 cursor-pointer border-none bg-black/30 text-2xl text-white"
+      aria-label="Next slide"
+      @click="next"
+    >
+      ›
+    </button>
 
-    <TransitionGroup name="hero-fade" tag="div" class="hero__track">
+    <TransitionGroup name="hero-fade" tag="div" class="relative h-full w-full">
       <div
         v-for="(slide, index) in siteConfig.heroSlides"
         v-show="index === activeIndex"
         :key="slide.id"
-        class="hero__slide"
+        class="absolute inset-0 flex flex-col items-center justify-center px-6 py-16 text-center md:px-16"
         role="group"
         :aria-roledescription="'slide'"
         :aria-label="`${index + 1} of ${siteConfig.heroSlides.length}`"
       >
-        <div class="hero__eyebrow">{{ slide.eyebrow }}</div>
-        <h1 v-if="index === 0" class="hero__headline">{{ slide.headline }}</h1>
-        <p v-else class="hero__headline" role="heading" aria-level="2">{{ slide.headline }}</p>
-        <p class="hero__body">{{ slide.body }}</p>
-        <div class="hero__cta-row">
-          <NuxtLink to="/book-free-consultation" class="hero__cta pulse-cta">Book Free Consultation</NuxtLink>
-          <a v-if="slide.callLinkEnabled" :href="contactLinks.phoneHref" class="hero__call-link">
+        <div class="text-brass mb-4 text-[13px] font-semibold tracking-[0.1em] uppercase">{{ slide.eyebrow }}</div>
+        <h1
+          v-if="index === 0"
+          class="font-heading mb-5 max-w-[800px] text-[26px] leading-[1.2] text-white md:text-[50px] md:leading-[1.15]"
+        >
+          {{ slide.headline }}
+        </h1>
+        <p
+          v-else
+          class="font-heading mb-5 max-w-[800px] text-[26px] leading-[1.2] text-white md:text-[50px] md:leading-[1.15]"
+          role="heading"
+          aria-level="2"
+        >
+          {{ slide.headline }}
+        </p>
+        <p class="mb-8 max-w-[520px] text-sm leading-relaxed text-[#c9c6c0] md:text-[17px]">{{ slide.body }}</p>
+        <div class="flex items-center gap-4">
+          <NuxtLink
+            to="/book-free-consultation"
+            class="animate-pulse-brass bg-brass border-none px-[26px] py-[14px] text-[15px] font-bold text-white no-underline"
+          >
+            Book Free Consultation
+          </NuxtLink>
+          <a v-if="slide.callLinkEnabled" :href="contactLinks.phoneHref" class="text-[15px] text-white underline">
             Or Call Us — {{ siteConfig.phone }}
           </a>
-          <span v-else class="hero__call-text">Or Call Us — {{ siteConfig.phone }}</span>
+          <span v-else class="text-[15px] text-white"> Or Call Us — {{ siteConfig.phone }} </span>
         </div>
       </div>
     </TransitionGroup>
 
-    <div class="hero__dots" role="tablist" aria-label="Slides">
+    <div class="absolute right-0 bottom-6 left-0 flex justify-center gap-[10px]" role="tablist" aria-label="Slides">
       <button
         v-for="(slide, index) in siteConfig.heroSlides"
         :key="slide.id"
         type="button"
-        class="hero__dot"
+        class="h-2 w-2 cursor-pointer rounded-full border-none p-0"
+        :class="index === activeIndex ? 'bg-brass' : 'bg-[#dcc9ac]'"
         role="tab"
         :aria-selected="index === activeIndex"
         :aria-label="`Go to slide ${index + 1}`"
-        :class="{ 'hero__dot--active': index === activeIndex }"
         @click="select(index)"
       />
     </div>
@@ -85,31 +120,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hero {
-  position: relative;
-  min-height: 560px;
-  overflow: hidden;
-  background: var(--charcoal);
-  aspect-ratio: 16 / 7;
-}
-
-.hero__track {
-  position: relative;
-  height: 100%;
-  width: 100%;
-}
-
-.hero__slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 64px;
-}
-
 .hero-fade-enter-active,
 .hero-fade-leave-active {
   transition: opacity 0.35s ease;
@@ -124,119 +134,6 @@ onBeforeUnmount(() => {
   .hero-fade-enter-active,
   .hero-fade-leave-active {
     transition: none;
-  }
-}
-
-.hero__eyebrow {
-  color: var(--brass);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.hero__headline {
-  font-family: 'Zilla Slab', serif;
-  color: #fff;
-  font-size: 50px;
-  line-height: 1.15;
-  margin: 0 0 20px;
-  max-width: 800px;
-}
-
-.hero__body {
-  color: #c9c6c0;
-  font-size: 17px;
-  line-height: 1.6;
-  margin: 0 0 32px;
-  max-width: 520px;
-}
-
-.hero__cta-row {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
-.hero__cta {
-  background: var(--brass);
-  color: #fff;
-  border: none;
-  padding: 14px 26px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.hero__call-link {
-  color: #fff;
-  font-size: 15px;
-  text-decoration: underline;
-}
-
-.hero__call-text {
-  color: #fff;
-  font-size: 15px;
-}
-
-.hero__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.3);
-  color: #fff;
-  border: none;
-  width: 40px;
-  height: 40px;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.hero__arrow--prev {
-  left: 16px;
-}
-
-.hero__arrow--next {
-  right: 16px;
-}
-
-.hero__dots {
-  position: absolute;
-  bottom: 24px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.hero__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #dcc9ac;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.hero__dot--active {
-  background: var(--brass);
-}
-
-@media (max-width: 900px) {
-  .hero__slide {
-    padding: 48px 24px;
-  }
-
-  .hero__headline {
-    font-size: 26px;
-  }
-
-  .hero__body {
-    font-size: 14px;
   }
 }
 </style>

@@ -13,167 +13,68 @@ const connectLinks = [
 </script>
 
 <template>
-  <footer class="footer">
-    <div class="footer__grid">
-      <div>
-        <div class="footer__wordmark">{{ siteConfig.wordmark }}</div>
-        <address class="footer__address">
+  <footer class="bg-charcoal2 px-5 pt-16 pb-8 text-[#b3afa7] md:px-16 md:pt-[72px]">
+    <div class="grid grid-cols-2 gap-10 border-b border-[#333] pb-12 md:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
+      <div class="col-span-2 md:col-span-1">
+        <div class="font-heading mb-4 text-xl font-bold text-white">{{ siteConfig.wordmark }}</div>
+        <address class="text-sm leading-[1.8] not-italic">
           {{ siteConfig.address.line1 }}<br />
           {{ siteConfig.address.line2 }}<br />
           {{ siteConfig.address.line3 }}<br /><br />
-          <a :href="contactLinks.phoneHref">{{ siteConfig.phone }}</a
+          <a :href="contactLinks.phoneHref" class="text-inherit no-underline hover:text-inherit">{{ siteConfig.phone }}</a
           ><br />
-          <a :href="contactLinks.emailHref">{{ siteConfig.email }}</a>
+          <a :href="contactLinks.emailHref" class="text-inherit no-underline hover:text-inherit">{{ siteConfig.email }}</a>
         </address>
       </div>
 
       <div>
-        <div class="footer__heading">Quick Links</div>
-        <ul class="footer__links">
+        <div class="mb-4 text-sm font-semibold text-white">Quick Links</div>
+        <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
           <li v-for="link in siteConfig.quickLinks" :key="link.href">
-            <a :href="link.href">{{ link.label }}</a>
+            <a :href="link.href" class="text-inherit no-underline hover:text-inherit">{{ link.label }}</a>
           </li>
         </ul>
       </div>
 
       <div>
-        <div class="footer__heading">Practice Areas</div>
-        <ul class="footer__links">
+        <div class="mb-4 text-sm font-semibold text-white">Practice Areas</div>
+        <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
           <li v-for="area in siteConfig.practiceAreas" :key="area.id">
-            <a :href="`/practice-areas/${area.slug}`">{{ area.name }}</a>
+            <a :href="`/practice-areas/${area.slug}`" class="text-inherit no-underline hover:text-inherit">{{
+              area.name
+            }}</a>
           </li>
         </ul>
       </div>
 
-      <div>
-        <div class="footer__heading">Office Hours</div>
-        <p class="footer__hours">{{ siteConfig.openingHours.weekdays }}<br />{{ siteConfig.openingHours.weekend }}</p>
+      <div class="col-span-2 md:col-span-1">
+        <div class="mb-4 text-sm font-semibold text-white">Office Hours</div>
+        <p class="mb-5 text-sm leading-[1.8]">{{ siteConfig.openingHours.weekdays }}<br />{{ siteConfig.openingHours.weekend }}</p>
 
-        <div class="footer__heading">Connect Via</div>
-        <div class="footer__connect">
-          <a v-for="link in connectLinks" :key="link.label" :href="link.href" :aria-label="link.label" class="footer__connect-icon">
+        <div class="mb-3 text-sm font-semibold text-white">Connect Via</div>
+        <div class="flex gap-2.5">
+          <a
+            v-for="link in connectLinks"
+            :key="link.label"
+            :href="link.href"
+            :aria-label="link.label"
+            class="flex h-9 w-9 items-center justify-center bg-[#333] text-[15px] no-underline"
+          >
             {{ link.icon }}
           </a>
         </div>
       </div>
     </div>
 
-    <div class="footer__bottom">
+    <div class="pt-8">
       <iframe
-        class="footer__map"
+        class="mb-6 h-[180px] w-full border-0"
         :src="mapEmbedSrc"
         title="Office location map"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
       />
-      <p class="footer__copyright">© {{ new Date().getFullYear() }} {{ siteConfig.firmName }}. All rights reserved.</p>
+      <p class="m-0 text-center text-[13px] text-[#8a867f]">© {{ new Date().getFullYear() }} {{ siteConfig.firmName }}. All rights reserved.</p>
     </div>
   </footer>
 </template>
-
-<style scoped>
-.footer {
-  background: var(--charcoal2);
-  color: #b3afa7;
-  padding: 72px 64px 32px;
-}
-
-.footer__grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
-  gap: 40px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid #333;
-}
-
-.footer__wordmark {
-  font-family: 'Zilla Slab', serif;
-  font-weight: 700;
-  font-size: 20px;
-  color: #fff;
-  margin-bottom: 16px;
-}
-
-.footer__address {
-  font-style: normal;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.footer__address a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.footer__heading {
-  color: #fff;
-  font-weight: 600;
-  font-size: 14px;
-  margin-bottom: 16px;
-}
-
-.footer__links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
-}
-
-.footer__links a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.footer__hours {
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 0 0 20px;
-}
-
-.footer__connect {
-  display: flex;
-  gap: 10px;
-}
-
-.footer__connect-icon {
-  width: 36px;
-  height: 36px;
-  background: #333;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.footer__bottom {
-  padding-top: 32px;
-}
-
-.footer__map {
-  width: 100%;
-  height: 180px;
-  border: 0;
-  margin-bottom: 24px;
-}
-
-.footer__copyright {
-  text-align: center;
-  font-size: 13px;
-  color: #8a867f;
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .footer {
-    padding: 48px 20px 24px;
-  }
-
-  .footer__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-</style>

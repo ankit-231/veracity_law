@@ -56,13 +56,13 @@ useHead({
       <FirmIntro />
       <TrustStrip />
       <PracticeAreas />
-      <section id="contact" class="consultation-section">
-        <div class="consultation-section__intro">
-          <div class="consultation-section__eyebrow">Get Started</div>
-          <h2 class="consultation-section__heading">Book a Free Consultation</h2>
-          <p class="consultation-section__body">Tell us briefly about your situation. We respond within one business day.</p>
+      <section id="contact" class="bg-charcoal px-5 py-12 md:px-16 md:py-24">
+        <div class="mx-auto mb-11 max-w-[640px] text-center">
+          <div class="text-brass mb-3.5 text-[13px] font-semibold tracking-[0.1em] uppercase">Get Started</div>
+          <h2 class="font-heading mb-3 text-[34px] text-white">Book a Free Consultation</h2>
+          <p class="m-0 text-base text-[#b3afa7]">Tell us briefly about your situation. We respond within one business day.</p>
         </div>
-        <div class="consultation-section__form">
+        <div class="mx-auto max-w-[640px]">
           <ConsultationForm />
         </div>
       </section>
@@ -71,48 +71,3 @@ useHead({
     <FloatingChat />
   </div>
 </template>
-
-<style scoped>
-.consultation-section {
-  padding: 100px 64px;
-  background: var(--charcoal);
-}
-
-.consultation-section__intro {
-  max-width: 640px;
-  margin: 0 auto 44px;
-  text-align: center;
-}
-
-.consultation-section__eyebrow {
-  color: var(--brass);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.consultation-section__heading {
-  color: #fff;
-  font-size: 34px;
-  margin: 0 0 12px;
-}
-
-.consultation-section__body {
-  color: #b3afa7;
-  font-size: 16px;
-  margin: 0;
-}
-
-.consultation-section__form {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-@media (max-width: 900px) {
-  .consultation-section {
-    padding: 48px 20px;
-  }
-}
-</style>

@@ -23,17 +23,22 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
 </script>
 
 <template>
-  <div class="floating-chat">
-    <div v-if="isOpen" class="floating-chat__panel">
-      <div class="floating-chat__title">Chat With Us</div>
-      <a v-for="option in chatOptions" :key="option.label" :href="option.href" class="floating-chat__option">
+  <div class="fixed right-7 bottom-7 z-40 flex flex-col items-end gap-3.5">
+    <div v-if="isOpen" class="bg-surface flex w-[220px] flex-col gap-2.5 rounded p-[18px] shadow-[0_8px_32px_rgba(0,0,0,0.18)]">
+      <div class="font-heading text-charcoal mb-1 text-[15px] font-semibold">Chat With Us</div>
+      <a
+        v-for="option in chatOptions"
+        :key="option.label"
+        :href="option.href"
+        class="border-line bg-bg text-ink flex items-center gap-2 border px-3 py-2.5 text-sm no-underline"
+      >
         {{ option.icon }} {{ option.label }}
       </a>
     </div>
 
     <button
       type="button"
-      class="floating-chat__toggle pulse-cta"
+      class="animate-pulse-brass bg-brass h-[58px] w-[58px] cursor-pointer rounded-full border-none text-2xl shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
       :aria-expanded="isOpen"
       aria-controls="floating-chat-panel"
       aria-label="Toggle contact options"
@@ -43,58 +48,3 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
     </button>
   </div>
 </template>
-
-<style scoped>
-.floating-chat {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-}
-
-.floating-chat__panel {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border-radius: 4px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
-  padding: 18px;
-  width: 220px;
-  gap: 10px;
-}
-
-.floating-chat__title {
-  font-family: 'Zilla Slab', serif;
-  color: var(--charcoal);
-  font-weight: 600;
-  font-size: 15px;
-  margin-bottom: 4px;
-}
-
-.floating-chat__option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 10px 12px;
-  font-size: 14px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.floating-chat__toggle {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: var(--brass);
-  border: none;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  font-size: 24px;
-  cursor: pointer;
-}
-</style>

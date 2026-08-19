@@ -3,18 +3,18 @@ import { siteConfig } from '~/config/site'
 </script>
 
 <template>
-  <section id="practice-areas" class="practice-areas">
-    <div class="practice-areas__heading">
-      <div class="practice-areas__eyebrow">What We Do</div>
-      <h2 class="practice-areas__title">Practice Areas</h2>
+  <section id="practice-areas" class="bg-bg px-5 py-12 md:px-16 md:py-24">
+    <div class="mb-14 text-center">
+      <div class="text-brass mb-3.5 text-[13px] font-semibold tracking-[0.1em] uppercase">What We Do</div>
+      <h2 class="font-heading text-charcoal text-[34px]">Practice Areas</h2>
     </div>
 
-    <div class="practice-areas__grid">
+    <div class="bg-line grid grid-cols-2 gap-[2px] md:grid-cols-4">
       <a
         v-for="area in siteConfig.practiceAreas"
         :key="area.id"
         :href="`/practice-areas/${area.slug}`"
-        class="practice-areas__card"
+        class="bg-surface block px-[22px] py-7 no-underline"
       >
         <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
           <rect
@@ -79,73 +79,9 @@ import { siteConfig } from '~/config/site'
           </template>
         </svg>
 
-        <h3 class="practice-areas__card-name">{{ area.name }}</h3>
-        <p class="practice-areas__card-description">{{ area.description }}</p>
+        <h3 class="font-heading text-charcoal my-4 mb-2 text-[17px]">{{ area.name }}</h3>
+        <p class="m-0 text-sm leading-[1.55] text-[#6b665c]">{{ area.description }}</p>
       </a>
     </div>
   </section>
 </template>
-
-<style scoped>
-.practice-areas {
-  padding: 100px 64px;
-  background: var(--bg);
-}
-
-.practice-areas__heading {
-  text-align: center;
-  margin-bottom: 56px;
-}
-
-.practice-areas__eyebrow {
-  color: var(--brass);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.practice-areas__title {
-  color: var(--charcoal);
-  font-size: 34px;
-  margin: 0;
-}
-
-.practice-areas__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
-  background: var(--line);
-}
-
-.practice-areas__card {
-  background: var(--surface);
-  padding: 28px 22px;
-  text-decoration: none;
-  display: block;
-}
-
-.practice-areas__card-name {
-  color: var(--charcoal);
-  font-size: 17px;
-  margin: 16px 0 8px;
-}
-
-.practice-areas__card-description {
-  color: #6b665c;
-  font-size: 14px;
-  line-height: 1.55;
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .practice-areas {
-    padding: 48px 20px;
-  }
-
-  .practice-areas__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-</style>

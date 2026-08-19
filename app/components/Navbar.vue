@@ -10,27 +10,39 @@ function closeMenu() {
 </script>
 
 <template>
-  <div class="utility-bar">
-    <div class="utility-bar__contacts">
-      <a :href="contactLinks.phoneHref">{{ siteConfig.phone }}</a>
-      <a :href="contactLinks.emailHref">{{ siteConfig.email }}</a>
+  <div class="bg-charcoal2 text-brass-light flex flex-wrap items-center justify-between gap-4 px-5 py-2 text-[13px] md:px-16">
+    <div class="flex gap-6">
+      <a :href="contactLinks.phoneHref" class="text-inherit no-underline hover:text-inherit">{{ siteConfig.phone }}</a>
+      <a :href="contactLinks.emailHref" class="text-inherit no-underline hover:text-inherit">{{ siteConfig.email }}</a>
     </div>
-    <div class="utility-bar__promise">{{ siteConfig.consultationPromise }}</div>
+    <div class="text-brass font-semibold">{{ siteConfig.consultationPromise }}</div>
   </div>
 
-  <header class="navbar">
-    <NuxtLink to="/" class="navbar__wordmark" @click="closeMenu">{{ siteConfig.wordmark }}</NuxtLink>
+  <header class="border-line flex items-center justify-between gap-6 border-b bg-surface px-5 py-4 md:px-16 md:py-5">
+    <NuxtLink to="/" class="font-heading text-charcoal text-2xl font-bold no-underline" @click="closeMenu">
+      {{ siteConfig.wordmark }}
+    </NuxtLink>
 
-    <nav class="navbar__nav navbar__nav--desktop" aria-label="Primary">
-      <a v-for="link in siteConfig.navLinks" :key="link.href" :href="link.href">
+    <nav class="hidden gap-9 text-[15px] font-medium md:flex" aria-label="Primary">
+      <a
+        v-for="link in siteConfig.navLinks"
+        :key="link.href"
+        :href="link.href"
+        class="text-ink no-underline hover:text-ink"
+      >
         {{ link.label }}
       </a>
     </nav>
 
-    <NuxtLink to="/book-free-consultation" class="navbar__cta pulse-cta">Book Free Consultation</NuxtLink>
+    <NuxtLink
+      to="/book-free-consultation"
+      class="animate-pulse-brass border-brass bg-charcoal relative shrink-0 whitespace-nowrap border-[1.5px] px-[22px] py-3 text-sm font-semibold text-white no-underline hover:bg-[#333]"
+    >
+      Book Free Consultation
+    </NuxtLink>
 
     <button
-      class="navbar__hamburger"
+      class="text-charcoal block cursor-pointer border-none bg-transparent text-2xl md:hidden"
       type="button"
       :aria-expanded="mobileMenuOpen"
       aria-controls="mobile-nav"
@@ -41,131 +53,20 @@ function closeMenu() {
     </button>
   </header>
 
-  <nav v-if="mobileMenuOpen" id="mobile-nav" class="navbar__nav--mobile" aria-label="Primary mobile">
-    <a v-for="link in siteConfig.navLinks" :key="link.href" :href="link.href" @click="closeMenu">
+  <nav
+    v-if="mobileMenuOpen"
+    id="mobile-nav"
+    class="border-line flex flex-col gap-3 border-b bg-surface px-5 py-3 md:hidden"
+    aria-label="Primary mobile"
+  >
+    <a
+      v-for="link in siteConfig.navLinks"
+      :key="link.href"
+      :href="link.href"
+      class="text-ink text-[15px] font-medium no-underline"
+      @click="closeMenu"
+    >
       {{ link.label }}
     </a>
   </nav>
 </template>
-
-<style scoped>
-.utility-bar {
-  background: var(--charcoal2);
-  color: var(--brasslt);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 64px;
-  font-size: 13px;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.utility-bar__contacts {
-  display: flex;
-  gap: 24px;
-}
-
-.utility-bar__contacts a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.utility-bar__promise {
-  color: var(--brass);
-  font-weight: 600;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 64px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  gap: 24px;
-}
-
-.navbar__wordmark {
-  font-family: 'Zilla Slab', serif;
-  font-weight: 700;
-  font-size: 24px;
-  color: var(--charcoal);
-  text-decoration: none;
-}
-
-.navbar__nav--desktop {
-  display: flex;
-  gap: 36px;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.navbar__nav--desktop a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.navbar__cta {
-  position: relative;
-  background: var(--charcoal);
-  color: #fff;
-  border: 1.5px solid var(--brass);
-  padding: 12px 22px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.navbar__cta:hover {
-  background: #333;
-}
-
-.navbar__hamburger {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 22px;
-  color: var(--charcoal);
-  cursor: pointer;
-}
-
-.navbar__nav--mobile {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .utility-bar {
-    padding: 8px 20px;
-  }
-
-  .navbar {
-    padding: 16px 20px;
-  }
-
-  .navbar__nav--desktop {
-    display: none;
-  }
-
-  .navbar__hamburger {
-    display: block;
-  }
-
-  .navbar__nav--mobile {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding: 12px 20px;
-    gap: 12px;
-  }
-
-  .navbar__nav--mobile a {
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-  }
-}
-</style>

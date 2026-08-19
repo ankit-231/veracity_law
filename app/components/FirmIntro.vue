@@ -3,88 +3,24 @@ import { siteConfig } from '~/config/site'
 </script>
 
 <template>
-  <section id="about" class="firm-intro">
-    <div class="firm-intro__copy">
-      <div class="firm-intro__eyebrow">About {{ siteConfig.firmName }}</div>
-      <h2 class="firm-intro__heading">A Kathmandu Firm Built on Precision and Trust</h2>
-      <p class="firm-intro__paragraph">{{ siteConfig.description }}</p>
-      <p class="firm-intro__paragraph">
+  <section id="about" class="bg-surface flex flex-col items-center gap-10 px-5 py-12 md:flex-row md:gap-16 md:px-16 md:py-24">
+    <div class="order-2 flex-1">
+      <div class="text-brass mb-3.5 text-[13px] font-semibold tracking-[0.1em] uppercase">About {{ siteConfig.firmName }}</div>
+      <h2 class="font-heading text-charcoal mb-5 text-[34px] leading-[1.25]">A Kathmandu Firm Built on Precision and Trust</h2>
+      <p class="text-ink-muted mb-4 text-base leading-[1.75]">{{ siteConfig.description }}</p>
+      <p class="text-ink-muted text-base leading-[1.75]">
         We combine meticulous preparation with clear, direct communication — because good counsel should never leave
         you guessing.
       </p>
     </div>
-    <div class="firm-intro__image">
+    <div class="order-1 flex-1">
       <NuxtImg
         src="/images/firm-exterior-placeholder.svg"
         :alt="`${siteConfig.firmName} office in Kathmandu`"
         width="500"
         height="360"
+        class="block h-auto w-full"
       />
     </div>
   </section>
 </template>
-
-<style scoped>
-.firm-intro {
-  display: flex;
-  gap: 64px;
-  align-items: center;
-  padding: 100px 64px;
-  background: var(--surface);
-}
-
-.firm-intro__copy {
-  flex: 1;
-  order: 2;
-}
-
-.firm-intro__image {
-  flex: 1;
-  order: 1;
-}
-
-.firm-intro__image :deep(img) {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.firm-intro__eyebrow {
-  color: var(--brass);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.firm-intro__heading {
-  color: var(--charcoal);
-  font-size: 34px;
-  line-height: 1.25;
-  margin: 0 0 20px;
-}
-
-.firm-intro__paragraph {
-  color: var(--ink-muted);
-  font-size: 16px;
-  line-height: 1.75;
-  margin: 0 0 16px;
-}
-
-.firm-intro__paragraph:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 900px) {
-  .firm-intro {
-    flex-direction: column;
-    padding: 48px 20px;
-  }
-
-  .firm-intro__copy,
-  .firm-intro__image {
-    order: initial;
-  }
-}
-</style>
