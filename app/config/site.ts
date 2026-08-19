@@ -55,7 +55,7 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-    url: "https://veracitylaw.swotaha.com",
+    url: "https://lawveracity.swotaha.com",
     firmName: "Veracity Law",
     wordmark: "VERACITY LAW",
     tagline: "Trusted Counsel for Every Chapter of Your Business",
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
         weekend: "Saturday: Closed",
     },
     socialLinks: [
-        { platform: "Facebook", url: "https://facebook.com/veracitylawnp" },
+        { platform: "Facebook", url: "https://facebook.com/lawveracitynp" },
         {
             platform: "LinkedIn",
             url: "https://linkedin.com/company/veracity-law",
